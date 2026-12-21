@@ -107,6 +107,14 @@ a.b{display:inline-block;text-decoration:none;color:#fff}a.b:hover{color:#000}
 .ab-h{color:var(--y);font-size:10px;margin:6px 0 2px;text-transform:uppercase}
 #ld .cr{position:absolute;bottom:16px;opacity:.7;font-size:10px;text-transform:none}
 #champ{position:absolute;bottom:64px;left:50%;transform:translateX(-50%);max-width:94vw;background:linear-gradient(90deg,#0D2F75,#143d94,#0D2F75);border:1px solid var(--y);color:var(--y);padding:6px 16px;font-size:11px;font-weight:800;letter-spacing:.06em;text-align:center;white-space:nowrap;box-shadow:0 0 18px rgba(255,213,0,.35);pointer-events:none;overflow:hidden;text-overflow:ellipsis}#champ:before{content:'🏆 '}#champ:after{content:' 🏆'}@media(max-width:640px){#champ{font-size:9px;padding:5px 10px;bottom:66px;white-space:normal;width:92vw}}
+
+/* menu panel with backdrop */
+#top{z-index:40}
+#menu{z-index:30;background:rgba(8,8,8,.94);border:1px solid var(--y);border-radius:14px;padding:10px;gap:6px;width:min(290px,calc(100vw - 24px));box-shadow:0 12px 40px rgba(0,0,0,.6)}
+#menu[style*="flex"]::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:-1}
+#menu>.b{width:100%;text-align:start;border-radius:10px;padding:10px 12px}
+#menu #about{width:100%;box-sizing:border-box;margin-top:4px;border-radius:10px;background:rgba(255,255,255,.04)}
+@media(max-width:640px){#menu{top:52px;inset-inline-end:12px;max-height:calc(100dvh - 130px)}}
 </style></head>
 <body class="sc1">
 <div id="ld"><div class="disp" id="lp" style="font-size:72px;color:var(--y)">0%</div><div id="lb"><i></i></div><div class="mut" data-i="loadT"></div><div class="cr">Design by MarwanDev · 0507652943</div></div>
@@ -373,6 +381,7 @@ $('#bCam').onclick=()=>{mode={front:'wide',wide:'angle',angle:'front'}[mode];sfx
 $('#bSnd').onclick=()=>{if(!AC)aInit();snd=!snd;AC.resume();MG.gain.setTargetAtTime(snd?1:0,AC.currentTime,.15);sfx('click');refreshUI()};
 $('#bLang').onclick=()=>{lang=lang=='en'?'ar':'en';try{localStorage.setItem('nsrL',lang)}catch(e){}refreshUI()};
 $('#bMenu').onclick=()=>{const m=$('#menu');m.style.display=m.style.display=='flex'?'none':'flex'};
+$('#menu').addEventListener('click',e=>{if(e.target!==e.currentTarget)return;const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.currentTarget.style.display='none'});
 $('#mR').onclick=()=>{$('#menu').style.display='none';leaveLock()};
 $('#mB').onclick=()=>{beams=!beams;shafts.forEach(s=>s.visible=beams);refreshUI()};
 $('#mT').onclick=()=>{$('#menu').style.display='none';tour(0)};
